@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hover Effect</title>
+    <style>
+      body {
+        overflow: hidden;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --x: 100px;
+        --y: 100px;
+        --radius: 200px;
+      }
+      #video-wrapper {
+        width: 100%;
+        height: 100dvh;
+        object-position: top;
+
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+       }
+      .overlay {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          var(--radius) at var(--x) var(--y),
+          rgba(255, 255, 255, 0),
+          #121212
+        );
+        top: 0;
+        left: 0;
+        position: absolute;
+      }
+      .slider-wrapper {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        z-index: 99;
+        padding: 2rem;
+
+      }
+      input[type="range"]{
+              cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider-wrapper">
+      <input type="range" min="100" max="300" value="200" id="sizeSlider" />
+    </div>
+
+    <div id="video-wrapper">
+      <video
+        autoplay
+        muted
+        loop
+        src="./src/Starry Night Time-Lapse 4K UHD Free Stock Video_1080p.mp4"
+      ></video>
+    </div>
+    <div class="overlay"></div>
+    <script>
+      const inputElem = document.querySelector("input");
+      addEventListener("mousemove", (e) => {
+        document.documentElement.style.setProperty("--x", e.clientX + "px");
+        document.documentElement.style.setProperty("--y", e.clientY + "px");
+      });
+      inputElem.addEventListener("change", () => {
+        document.documentElement.style.setProperty(
+          "--radius",
+          inputElem.value + "px"
+        );
+      });
+    </script>
+  </body>
+</html>
